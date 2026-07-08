@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <h1>AI Summarizer</h1>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>Source Text</h2>
+          <span id="char-count" class="char-count">0 characters</span>
+        </div>
+
+        <textarea
+          id="source-text"
+          class="text-area"
+          placeholder="Paste an article, report, transcript, or any text you'd like summarized..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="controls">
+          <div class="control-group">
+            <label for="mode-select">Summary type</label>
+            <select id="mode-select">
+              <option value="all" selected>All (concise + detailed + bullets)</option>
+              <option value="concise">Concise summary</option>
+              <option value="detailed">Detailed summary</option>
+              <option value="bullets">Bullet-point summary</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="temperature-range">
+              Creativity (temperature): <span id="temperature-value">0.4</span>
+            </label>
+            <input
+              type="range"
+              id="temperature-range"
+              min="0"
+              max="1"
+              step="0.1"
+              value="0.4"
+            />
+            <div class="range-labels">
+              <span>Precise</span>
+              <span>Creative</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="summarize-btn" class="primary-btn" type="button">
+          <span id="btn-text">Generate Summary</span>
+          <span id="btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+
+        <p id="error-message" class="error-message hidden" role="alert"></p>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-header">
+          <h2>Results</h2>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>Your summary will appear here once generated.</p>
+        </div>
+
+        <div id="results" class="results hidden">
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-label">Word count</span>
+              <span id="stat-word-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Est. reading time</span>
+              <span id="stat-reading-time" class="stat-value">0 min</span>
+            </div>
+          </div>
+
+          <article class="result-block" id="block-concise">
+            <div class="result-block-header">
+              <h3>Concise Summary</h3>
+              <button class="copy-btn" type="button" data-target="concise-summary">Copy</button>
+            </div>
+            <p id="concise-summary" class="result-text"></p>
+          </article>
+
+          <article class="result-block" id="block-detailed">
+            <div class="result-block-header">
+              <h3>Detailed Summary</h3>
+              <button class="copy-btn" type="button" data-target="detailed-summary">Copy</button>
+            </div>
+            <p id="detailed-summary" class="result-text"></p>
+          </article>
+
+          <article class="result-block" id="block-bullets">
+            <div class="result-block-header">
+              <h3>Bullet-Point Summary</h3>
+              <button class="copy-btn" type="button" data-target="bullet-summary">Copy</button>
+            </div>
+            <ul id="bullet-summary" class="result-list"></ul>
+          </article>
+
+          <article class="result-block" id="block-takeaways">
+            <div class="result-block-header">
+              <h3>Key Takeaways</h3>
+              <button class="copy-btn" type="button" data-target="key-takeaways">Copy</button>
+            </div>
+            <ul id="key-takeaways" class="result-list takeaways-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with Flask &amp; the OpenAI Responses API.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
