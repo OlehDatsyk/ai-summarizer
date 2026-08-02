@@ -1,6 +1,6 @@
 # AI Summarizer
 
-A production-ready text summarization web app built with **Python**, **Flask**, and the **OpenAI Responses API**. Paste any text and get a concise summary, a detailed summary, a bullet-point summary, and key takeaways — all in one request, with an estimated reading time, dark mode, and a responsive UI.
+A production-ready text summarization web app built with **Python**, **Flask**, and the **OpenAI Responses API**. Paste any text and get a concise summary, a detailed summary, a bullet-point summary, and key takeaways - all in one request, with an estimated reading time, dark mode, and a responsive UI.
 
 This README is written for **complete beginners** to Python/Flask projects and walks through every step of running this project **inside Visual Studio Code**, from an empty folder to a working app in your browser.
 
@@ -30,12 +30,12 @@ This project is intentionally written to showcase several important AI-engineeri
 
 | Concept | Where it lives |
 |---|---|
-| **OpenAI Responses API** | `summarizer.py` → `self._client.responses.create(...)` |
-| **Structured Output (JSON Schema)** | `summarizer.py` → `_SUMMARY_JSON_SCHEMA` passed via `text={"format": {...}}` |
-| **Prompt Engineering** | `summarizer.py` → `_SYSTEM_PROMPT`, `_build_user_prompt()`, `_MODE_INSTRUCTIONS` |
-| **Temperature control** | `summarizer.py` → `temperature` parameter, exposed in the UI as a slider |
-| **JSON response formatting** | `app.py` → every route returns `jsonify(...)` with a consistent schema |
-| **Clean Code / SOLID** | Separate `config.py`, `summarizer.py`, `app.py` — each with one responsibility |
+| **OpenAI Responses API** | `summarizer.py` -> `self._client.responses.create(...)` |
+| **Structured Output (JSON Schema)** | `summarizer.py` -> `_SUMMARY_JSON_SCHEMA` passed via `text={"format": {...}}` |
+| **Prompt Engineering** | `summarizer.py` -> `_SYSTEM_PROMPT`, `_build_user_prompt()`, `_MODE_INSTRUCTIONS` |
+| **Temperature control** | `summarizer.py` -> `temperature` parameter, exposed in the UI as a slider |
+| **JSON response formatting** | `app.py` -> every route returns `jsonify(...)` with a consistent schema |
+| **Clean Code / SOLID** | Separate `config.py`, `summarizer.py`, `app.py` - each with one responsibility |
 | **Type hints** | Every function signature across `config.py`, `summarizer.py`, `app.py` |
 | **Exception handling** | Custom exceptions (`ConfigError`, `SummarizerError`) + specific `except` blocks per OpenAI error type |
 | **Logging** | `logging` module configured in `config.py`, used everywhere instead of `print()` |
@@ -46,18 +46,18 @@ This project is intentionally written to showcase several important AI-engineeri
 
 ```
 ai-summarizer/
-├── app.py                 # Flask application: routes, request validation, error handling
-├── summarizer.py          # OpenAI Responses API integration, prompt engineering, structured output
-├── config.py               # Environment variable loading & validation, logging setup
+├── app.py # Flask application: routes, request validation, error handling
+├── summarizer.py # OpenAI Responses API integration, prompt engineering, structured output
+├── config.py # Environment variable loading & validation, logging setup
 ├── templates/
-│   └── index.html          # Single-page UI (Jinja2 template)
+│   └── index.html # Single-page UI (Jinja2 template)
 ├── static/
-│   ├── style.css            # Responsive, dark-mode-aware styling
-│   └── script.js             # Frontend logic (fetch calls, rendering, copy-to-clipboard, theme toggle)
-├── requirements.txt        # Python dependencies (pinned versions)
-├── .env.example             # Template for required environment variables
-├── .gitignore                # Files/folders excluded from version control
-└── README.md                # This file
+│   ├── style.css # Responsive, dark-mode-aware styling
+│   └── script.js # Frontend logic (fetch calls, rendering, copy-to-clipboard, theme toggle)
+├── requirements.txt # Python dependencies (pinned versions)
+├── .env.example # Template for required environment variables
+├── .gitignore # Files/folders excluded from version control
+└── README.md # This file
 ```
 
 ---
@@ -74,32 +74,32 @@ Before you start, make sure you have the following installed on your computer:
    - Download from [code.visualstudio.com](https://code.visualstudio.com/)
 
 3. **The VS Code Python extension**
-   - Open VS Code → click the Extensions icon in the left sidebar (or press `Ctrl+Shift+X` / `Cmd+Shift+X`) → search for **"Python"** (by Microsoft) → click **Install**.
+   - Open VS Code -> click the Extensions icon in the left sidebar (or press `Ctrl+Shift+X` / `Cmd+Shift+X`) -> search for **"Python"** (by Microsoft) -> click **Install**.
 
 4. **An OpenAI API key**
    - Sign up / log in at [platform.openai.com](https://platform.openai.com/)
    - Go to **API Keys** and create a new secret key (it looks like `sk-...`)
-   - Keep this safe — you'll paste it into a `.env` file in Step 5 below, and **nowhere else**.
+   - Keep this safe - you'll paste it into a `.env` file in Step 5 below, and **nowhere else**.
 
-5. **Git (optional)** — only needed if you plan to clone this from a repository or use version control. Not required if you simply download/copy the project folder.
+5. **Git (optional)** - only needed if you plan to clone this from a repository or use version control. Not required if you simply download/copy the project folder.
 
 ---
 
 ## Step-by-step setup in Visual Studio Code
 
-### Step 1 — Open the project folder in VS Code
+### Step 1 - Open the project folder in VS Code
 
 1. Launch **Visual Studio Code**.
-2. Go to **File → Open Folder...** (macOS: **File → Open...**).
+2. Go to **File -> Open Folder...** (macOS: **File -> Open...**).
 3. Select the `ai-summarizer` folder (the one containing `app.py`, `requirements.txt`, etc.).
 4. VS Code will open with the file explorer on the left showing all project files.
 
-### Step 2 — Open a terminal inside VS Code
+### Step 2 - Open a terminal inside VS Code
 
-1. Go to **Terminal → New Terminal** in the top menu (or press `` Ctrl+` `` on Windows/Linux, `` Cmd+` `` on macOS).
+1. Go to **Terminal -> New Terminal** in the top menu (or press `` Ctrl+` `` on Windows/Linux, `` Cmd+` `` on macOS).
 2. A terminal panel opens at the bottom, already pointed at your project folder.
 
-### Step 3 — Create a virtual environment
+### Step 3 - Create a virtual environment
 
 A virtual environment keeps this project's Python packages separate from the rest of your system. In the terminal, run:
 
@@ -115,7 +115,7 @@ python3 -m venv venv
 
 This creates a new folder called `venv/` inside your project (it's already excluded from Git via `.gitignore`).
 
-### Step 4 — Activate the virtual environment
+### Step 4 - Activate the virtual environment
 
 **Windows (PowerShell):**
 ```bash
@@ -138,7 +138,7 @@ source venv/bin/activate
 
 > **Tip:** VS Code often detects the virtual environment automatically and offers to select it as the Python interpreter. If you see a notification in the bottom-right asking to select the interpreter, click it and choose the one inside `venv`. You can also do this manually: press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS), type "Python: Select Interpreter", and choose the `venv` entry.
 
-### Step 5 — Install dependencies
+### Step 5 - Install dependencies
 
 With the virtual environment activated, run:
 
@@ -148,7 +148,7 @@ pip install -r requirements.txt
 
 This installs Flask, the OpenAI SDK, python-dotenv, and Werkzeug at the exact versions this project was built and tested against.
 
-### Step 6 — Create your `.env` file
+### Step 6 - Create your `.env` file
 
 1. In the VS Code file explorer, find `.env.example`.
 2. Duplicate it and rename the copy to exactly `.env` (no `.example` suffix). You can do this in the terminal:
@@ -206,30 +206,30 @@ To stop the server, click back into the VS Code terminal and press `Ctrl+C`.
 
 1. **Paste text** into the "Source Text" box (an article, report, transcript, etc.).
 2. Choose a **Summary type**:
-   - **All** — returns concise, detailed, bullet-point summaries and key takeaways together.
-   - **Concise** — emphasizes a short, high-level summary.
-   - **Detailed** — emphasizes a thorough, multi-paragraph summary.
-   - **Bullet-point** — emphasizes short, scannable bullets.
+   - **All** - returns concise, detailed, bullet-point summaries and key takeaways together.
+   - **Concise** - emphasizes a short, high-level summary.
+   - **Detailed** - emphasizes a thorough, multi-paragraph summary.
+   - **Bullet-point** - emphasizes short, scannable bullets.
 3. Adjust the **Creativity (temperature)** slider if desired:
-   - Lower (closer to 0) → more precise, deterministic, conservative summaries.
-   - Higher (closer to 1) → more varied phrasing, slightly more "creative" wording.
+   - Lower (closer to 0) -> more precise, deterministic, conservative summaries.
+   - Higher (closer to 1) -> more varied phrasing, slightly more "creative" wording.
 4. Click **Generate Summary** (or press `Ctrl+Enter` / `Cmd+Enter` while focused in the text box).
 5. Review the results: concise summary, detailed summary, bullet points, key takeaways, word count, and estimated reading time.
 6. Click **Copy** on any result block to copy just that section to your clipboard.
-7. Toggle **Dark Mode** in the top-right corner — your preference is remembered on your device.
+7. Toggle **Dark Mode** in the top-right corner - your preference is remembered on your device.
 
 ---
 
 ## How the code is organized
 
 ### `config.py`
-Loads and validates all environment variables **once**, at startup, into an immutable `Config` object. No other file calls `os.getenv()` directly — this is the single source of truth for configuration. Also configures the `logging` module for the whole app.
+Loads and validates all environment variables **once**, at startup, into an immutable `Config` object. No other file calls `os.getenv()` directly - this is the single source of truth for configuration. Also configures the `logging` module for the whole app.
 
 ### `summarizer.py`
 The AI engineering core of the project:
 - Defines a **JSON Schema** (`_SUMMARY_JSON_SCHEMA`) describing exactly what fields the model must return (`concise_summary`, `detailed_summary`, `bullet_summary`, `key_takeaways`).
-- Builds a **system prompt** (persona + guardrails) and a **user prompt** (task instructions + delimited source text) — this is the prompt engineering layer.
-- Calls `client.responses.create(...)` — the **OpenAI Responses API** — passing `temperature` and `text={"format": {"type": "json_schema", ...}}` to force **structured output**.
+- Builds a **system prompt** (persona + guardrails) and a **user prompt** (task instructions + delimited source text) - this is the prompt engineering layer.
+- Calls `client.responses.create(...)` - the **OpenAI Responses API** - passing `temperature` and `text={"format": {"type": "json_schema", ...}}` to force **structured output**.
 - Parses and validates the returned JSON into a typed `SummaryResult` dataclass.
 - Exposes `estimate_reading_time_minutes()` and `count_words()` as small, pure, deterministic helper functions (computed locally rather than by the LLM, since they're simple arithmetic).
 
@@ -264,7 +264,7 @@ A dependency-free frontend: semantic HTML, a CSS custom-property-based design sy
 |---|---|---|---|
 | `text` | string | ✅ yes | The text to summarize. Max length controlled by `MAX_INPUT_CHARACTERS`. |
 | `mode` | string | optional | One of `concise`, `detailed`, `bullets`, `all`. Defaults to `all`. |
-| `temperature` | number | optional | `0.0`–`2.0`. Defaults to `DEFAULT_TEMPERATURE` from `.env`. |
+| `temperature` | number | optional | `0.0`-`2.0`. Defaults to `DEFAULT_TEMPERATURE` from `.env`. |
 
 **Successful response (`200 OK`):**
 
@@ -294,7 +294,7 @@ A dependency-free frontend: semantic HTML, a CSS custom-property-based design sy
 
 ### `GET /api/health`
 
-Returns `{"status": "ok", "model": "gpt-4o-mini"}` — useful for confirming the server is running and which model it's configured to use.
+Returns `{"status": "ok", "model": "gpt-4o-mini"}` - useful for confirming the server is running and which model it's configured to use.
 
 ---
 
@@ -302,9 +302,9 @@ Returns `{"status": "ok", "model": "gpt-4o-mini"}` — useful for confirming the
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `OPENAI_API_KEY` | ✅ yes | — | Your secret OpenAI API key. |
+| `OPENAI_API_KEY` | ✅ yes | - | Your secret OpenAI API key. |
 | `OPENAI_MODEL` | no | `gpt-4o-mini` | Any OpenAI model that supports the Responses API + Structured Outputs. |
-| `DEFAULT_TEMPERATURE` | no | `0.4` | Default sampling temperature (0.0–2.0) when the client doesn't specify one. |
+| `DEFAULT_TEMPERATURE` | no | `0.4` | Default sampling temperature (0.0-2.0) when the client doesn't specify one. |
 | `MAX_INPUT_CHARACTERS` | no | `20000` | Maximum characters accepted in the `text` field. |
 | `FLASK_SECRET_KEY` | no | `dev-secret-key-change-me` | Flask session secret. Change for any real deployment. |
 | `FLASK_DEBUG` | no | `true` | Enables Flask's debug/auto-reload mode. Set to `false` in production. |
@@ -317,7 +317,7 @@ Returns `{"status": "ok", "model": "gpt-4o-mini"}` — useful for confirming the
 ## Troubleshooting / common errors
 
 **`Configuration error: OPENAI_API_KEY is not set.`**
-You haven't created a `.env` file, or it doesn't contain a valid `OPENAI_API_KEY`. Re-check Step 6 above. Make sure the file is named exactly `.env` (not `.env.txt` — some operating systems hide file extensions by default).
+You haven't created a `.env` file, or it doesn't contain a valid `OPENAI_API_KEY`. Re-check Step 6 above. Make sure the file is named exactly `.env` (not `.env.txt` - some operating systems hide file extensions by default).
 
 **`ModuleNotFoundError: No module named 'flask'` (or `openai`, `dotenv`)**
 Your virtual environment isn't activated, or dependencies weren't installed. Run Step 4 (activate) then Step 5 (`pip install -r requirements.txt`) again. Check that your terminal prompt shows `(venv)`.
@@ -344,7 +344,7 @@ Another process is using port 5000 (common on macOS, where AirPlay Receiver uses
 Environment variables are only read once, at startup (`config.py` runs `Config.load()` when the app starts). Stop the server (`Ctrl+C`) and run `python app.py` again after editing `.env`.
 
 **I get a JSON parsing error / "malformed JSON" from the AI service**
-This is rare thanks to Structured Outputs, but if it happens, simply try again — transient model issues can occasionally interrupt structured generation. The app already catches this via `SummarizerError` and returns a clean error message instead of crashing.
+This is rare thanks to Structured Outputs, but if it happens, simply try again - transient model issues can occasionally interrupt structured generation. The app already catches this via `SummarizerError` and returns a clean error message instead of crashing.
 
 ---
 
@@ -384,9 +384,9 @@ The UI renders each of these fields into its own labeled section, with word coun
 
 ## Security notes
 
-- API keys are **only** read from environment variables via `config.py` — they are never hardcoded, logged, or sent to the frontend.
+- API keys are **only** read from environment variables via `config.py` - they are never hardcoded, logged, or sent to the frontend.
 - `.env` is excluded from version control via `.gitignore`.
-- All exceptions from the OpenAI SDK are caught and translated into safe, generic error messages — raw stack traces and internal details are never returned to the client.
+- All exceptions from the OpenAI SDK are caught and translated into safe, generic error messages - raw stack traces and internal details are never returned to the client.
 - Input length is capped (`MAX_INPUT_CHARACTERS`) to reduce abuse and cost risk.
 - For any real production deployment, set `FLASK_DEBUG=false`, use a proper WSGI server (e.g., `gunicorn` or `waitress`) instead of the Flask development server, set a strong random `FLASK_SECRET_KEY`, and put the app behind HTTPS.
 
