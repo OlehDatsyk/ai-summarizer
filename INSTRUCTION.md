@@ -276,12 +276,12 @@ python app.py
 
 You should see log output ending with something like:
 ```
-Running on http://127.0.0.1:5000
+Running on http://127.0.0.1:8000
 ```
 
 Now open your web browser and go to:
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
 You should see the AI Summarizer page. To stop the server, click back into the VS Code terminal and press `Ctrl+C`.
@@ -328,12 +328,12 @@ Then try double-clicking again.
 
 Once the app is running and you have the page open in your browser:
 
-1. Check the health check endpoint works by visiting `http://127.0.0.1:5000/api/health` directly in your browser. You should see something like:
+1. Check the health check endpoint works by visiting `http://127.0.0.1:8000/api/health` directly in your browser. You should see something like:
    ```json
    {"status": "ok", "model": "gpt-4o-mini"}
    ```
    If you see this, your server and configuration are working correctly.
-2. Go back to `http://127.0.0.1:5000`, paste in a short paragraph of text, and click **Generate Summary**.
+2. Go back to `http://127.0.0.1:8000`, paste in a short paragraph of text, and click **Generate Summary**.
 3. You should see results appear within a few seconds. If you get an error message on screen instead, check [Troubleshooting](#16-troubleshooting) below.
 
 ---
@@ -387,8 +387,8 @@ Your API key is invalid, expired, or has no remaining quota. Double check the ke
 **`RateLimitError` / "Rate limit exceeded"**
 You've hit OpenAI's request or spending limit. Wait a bit and try again, or check your usage tier on the OpenAI dashboard.
 
-**Port 5000 already in use**
-Something else on your computer is already using port 5000 (common on macOS, where AirPlay Receiver uses it). Either turn that off, or open `.env` and change `FLASK_PORT=5000` to something like `FLASK_PORT=5050`, then restart the app and visit `http://127.0.0.1:5050` instead.
+**Port 8000 already in use**
+Something else on your computer is already using port 8000 (common on macOS, where AirPlay Receiver uses it). Either turn that off, or open `.env` and change `FLASK_PORT=8000` to something like `FLASK_PORT=5050`, then restart the app and visit `http://127.0.0.1:5050` instead.
 
 **Changes to `.env` don't seem to take effect**
 Environment variables are only read once, when the app starts. Stop the server (`Ctrl+C`) and restart it after saving `.env`.

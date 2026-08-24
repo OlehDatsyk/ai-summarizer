@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title AI Summarizer - Startup
 cd /d "%~dp0"
 
-echo ============================================
-echo   AI Summarizer - Windows Startup Script
-echo ============================================
+echo ====================================================================
+echo   AI Summarizer - Windows Startup Script (Was made by Oleh Datsyk)
+echo ====================================================================
 echo.
 
 REM ---------------------------------------------------------------
@@ -154,7 +154,7 @@ REM 7. Launch the application
 REM ---------------------------------------------------------------
 echo [7/7] Starting AI Summarizer...
 echo.
-echo       Once you see "Running on http://127.0.0.1:5000", open
+echo       Once you see "Running on http://127.0.0.1:8000", open
 echo       your browser and go to that address.
 echo       Press CTRL+C in this window to stop the server.
 echo.

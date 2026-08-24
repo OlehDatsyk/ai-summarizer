@@ -80,7 +80,7 @@ class Config:
         host = os.getenv("FLASK_HOST", "127.0.0.1").strip()
 
         try:
-            port = int(os.getenv("FLASK_PORT", "5000"))
+            port = int(os.getenv("FLASK_PORT", "8000"))
         except ValueError as exc:
             raise ConfigError("FLASK_PORT must be an integer") from exc
 

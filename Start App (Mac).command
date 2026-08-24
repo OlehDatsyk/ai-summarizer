@@ -8,9 +8,9 @@
 # double-clicked from.
 cd "$(dirname "$0")" || exit 1
 
-echo "============================================"
-echo "  AI Summarizer - macOS Startup Script"
-echo "============================================"
+echo "=================================================================="
+echo "  AI Summarizer - macOS Startup Script (Was made by Oleh Datsyk)"
+echo "=================================================================="
 echo ""
 
 # ---------------------------------------------------------------
@@ -156,7 +156,7 @@ echo ""
 # ---------------------------------------------------------------
 echo "[7/7] Starting AI Summarizer..."
 echo ""
-echo "      Once you see 'Running on http://127.0.0.1:5000', open"
+echo "      Once you see 'Running on http://127.0.0.1:8000', open"
 echo "      your browser and go to that address."
 echo "      Press CTRL+C in this window to stop the server."
 echo ""

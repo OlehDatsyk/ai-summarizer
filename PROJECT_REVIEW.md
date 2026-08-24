@@ -40,7 +40,7 @@ It isn't required for this app to run, so this is a nice-to-have rather than a b
 
 In this project, `index.html`, `style.css`, and `script.js` all sit in the **project root**, not in `templates/` or `static/` subfolders.
 
-**Why it matters:** Running `python app.py` and visiting `http://127.0.0.1:5000` will raise `jinja2.exceptions.TemplateNotFound: index.html` immediately - the app will not start correctly out of the box. The README's own "Project structure" section describes `templates/index.html` and `static/style.css` / `static/script.js`, so the documentation and the actual shipped files disagree.
+**Why it matters:** Running `python app.py` and visiting `http://127.0.0.1:8000` will raise `jinja2.exceptions.TemplateNotFound: index.html` immediately - the app will not start correctly out of the box. The README's own "Project structure" section describes `templates/index.html` and `static/style.css` / `static/script.js`, so the documentation and the actual shipped files disagree.
 
 **Recommended fix:** Create a `templates/` folder and move `index.html` into it; create a `static/` folder and move `style.css` and `script.js` into it.
 

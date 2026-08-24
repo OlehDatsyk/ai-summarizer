@@ -186,14 +186,14 @@ python app.py
 You should see log output similar to:
 
 ```
-2026-07-08 10:15:02 | INFO     | app | Starting AI Summarizer on http://127.0.0.1:5000 (debug=True)
- * Running on http://127.0.0.1:5000
+2026-07-08 10:15:02 | INFO     | app | Starting AI Summarizer on http://127.0.0.1:8000 (debug=True)
+ * Running on http://127.0.0.1:8000
 ```
 
 Now open your browser and go to:
 
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
 You should see the AI Summarizer interface. 🎉
@@ -309,7 +309,7 @@ Returns `{"status": "ok", "model": "gpt-4o-mini"}` - useful for confirming the s
 | `FLASK_SECRET_KEY` | no | `dev-secret-key-change-me` | Flask session secret. Change for any real deployment. |
 | `FLASK_DEBUG` | no | `true` | Enables Flask's debug/auto-reload mode. Set to `false` in production. |
 | `FLASK_HOST` | no | `127.0.0.1` | Host the dev server binds to. |
-| `FLASK_PORT` | no | `5000` | Port the dev server listens on. |
+| `FLASK_PORT` | no | `8000` | Port the dev server listens on. |
 | `LOG_LEVEL` | no | `INFO` | Logging verbosity: `DEBUG`, `INFO`, `WARNING`, or `ERROR`. |
 
 ---
@@ -337,8 +337,8 @@ Your API key is invalid, expired, or has no remaining quota. Double-check the ke
 **`RateLimitError` / the app shows "Rate limit exceeded"**
 You've hit OpenAI's request-rate or quota limit. Wait a bit and try again, or check your usage tier on the OpenAI dashboard.
 
-**Port 5000 already in use**
-Another process is using port 5000 (common on macOS, where AirPlay Receiver uses it). Either stop that process, or change `FLASK_PORT` in `.env` to something like `5050`, then restart the app.
+**Port 8000 already in use**
+Another process is using port 8000 (common on macOS, where AirPlay Receiver uses it). Either stop that process, or change `FLASK_PORT` in `.env` to something like `5050`, then restart the app.
 
 **Changes to `.env` don't seem to take effect**
 Environment variables are only read once, at startup (`config.py` runs `Config.load()` when the app starts). Stop the server (`Ctrl+C`) and run `python app.py` again after editing `.env`.

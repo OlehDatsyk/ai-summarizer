@@ -9,7 +9,7 @@
  *  - Handle copy-to-clipboard for each result block
  *  - Handle loading / error states
  *
- * No external frameworks — plain, dependency-free JavaScript.
+ * No external frameworks - plain, dependency-free JavaScript.
  */
 
 (() => {
