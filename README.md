@@ -403,3 +403,7 @@ The UI renders each of these fields into its own labeled section, with word coun
 ---
 
 Built with Flask and the OpenAI Responses API.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
