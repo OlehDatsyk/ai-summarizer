@@ -129,9 +129,9 @@ echo ""
 # ---------------------------------------------------------------
 # 6. Make sure Flask can find the frontend files. Flask expects
 #    templates in a "templates" folder and static assets (CSS/JS)
-#    in a "static" folder. This project ships index.html,
-#    style.css and script.js in the project root, so copy them
-#    into place automatically if they aren't already there.
+#    in a "static" folder. Older copies of this project shipped
+#    index.html, style.css and script.js in the project root, so
+#    copy them into place if they aren't already there.
 # ---------------------------------------------------------------
 echo "[6/7] Verifying Flask folder structure..."
 mkdir -p templates

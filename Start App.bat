@@ -127,9 +127,9 @@ echo.
 REM ---------------------------------------------------------------
 REM 6. Make sure Flask can find the frontend files. Flask expects
 REM    templates in a "templates" folder and static assets (CSS/JS)
-REM    in a "static" folder. This project ships index.html,
-REM    style.css and script.js in the project root, so copy them
-REM    into place automatically if they aren't already there.
+REM    in a "static" folder. Older copies of this project shipped
+REM    index.html, style.css and script.js in the project root, so
+REM    copy them into place if they aren't already there.
 REM ---------------------------------------------------------------
 echo [6/7] Verifying Flask folder structure...
 if not exist "templates" mkdir templates

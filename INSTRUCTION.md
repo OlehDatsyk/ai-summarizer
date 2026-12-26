@@ -286,8 +286,6 @@ http://127.0.0.1:8000
 
 You should see the AI Summarizer page. To stop the server, click back into the VS Code terminal and press `Ctrl+C`.
 
-> **Note:** As shipped, this project's `index.html`, `style.css`, and `script.js` files are in the main project folder rather than in `templates/` and `static/` subfolders, which Flask expects by default. If you run `python app.py` manually and get a `TemplateNotFound` error, create a `templates` folder and put `index.html` inside it, and a `static` folder with `style.css` and `script.js` inside it. See [PROJECT_REVIEW.md](./PROJECT_REVIEW.md) for full details. **The startup scripts described in the next section handle this for you automatically**, so if you're not comfortable doing this by hand, just use those instead.
-
 ---
 
 ## 13. Using the Easy Startup Scripts
@@ -376,10 +374,10 @@ Your virtual environment isn't activated, or dependencies weren't installed. Che
 You haven't created a `.env` file, or it's missing a real key. Revisit Section 10. Double-check the file is named exactly `.env` - not `.env.txt` (Windows sometimes hides file extensions, so what looks like `.env` might actually be `.env.txt`; in File Explorer, enable "File name extensions" under the View tab to check).
 
 **`jinja2.exceptions.TemplateNotFound: index.html`**
-Flask can't find `index.html` because it isn't inside a `templates/` folder. See the note in Section 12, or just use the startup scripts from Section 13, which fix this automatically.
+Flask can't find `templates/index.html`. Make sure you start the app from inside the project folder and that the `templates/` folder is there (it comes with the project).
 
 **The page loads but looks unstyled / broken**
-This usually means `style.css` isn't being found either - same root cause as the `TemplateNotFound` issue above. Use the startup scripts, or manually place `style.css` and `script.js` inside a `static/` folder.
+This usually means `static/style.css` isn't being found. Make sure the `static/` folder (with `style.css` and `script.js`) is inside the project folder you start the app from.
 
 **`AuthenticationError` / `401` from OpenAI**
 Your API key is invalid, expired, or has no remaining quota. Double check the key in `.env`, and confirm your billing/usage status at platform.openai.com/usage.
